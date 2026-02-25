@@ -1,0 +1,27 @@
+{
+  "as_of_date": "2021-02-20",
+  "prediction_date": "2021-02-21",
+  "model": "gradient_boosting",
+  "direction": "UP",
+  "probability_up": 0.5716,
+  "probability_down": 0.4284,
+  "threshold": 0.33,
+  "confidence": 0.3606,
+  "feature_snapshot": {
+    "log_return": -0.020854,
+    "sma_5_ratio": -0.019881,
+    "sma_10_ratio": -0.009181,
+    "sma_20_ratio": -0.03291,
+    "ema_5_ratio": -0.012567,
+    "ema_10_ratio": -0.016982,
+    "ema_20_ratio": -0.027011,
+    "sma_5_20_cross": -0.013293,
+    "sma_10_20_cross": -0.023949,
+    "rolling_vol": 0.309402,
+    "rsi": 26.633413,
+    "momentum": 0.013083,
+    "volume_change": -0.273046,
+    "log_volume": 9.03742,
+    "price_range": 0.026997
+  }
+}

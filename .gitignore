@@ -1,0 +1,17 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.Python
+*.egg-info/
+
+# Models (large binary files)
+src/models/*.pkl
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

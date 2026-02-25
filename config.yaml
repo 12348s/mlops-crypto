@@ -1,0 +1,55 @@
+project:
+  name: "mlops-crypto"
+  version: "1.0.0"
+  random_seed: 42
+
+data:
+  raw_path: "data/raw_ohlcv.csv"
+  processed_path: "data/processed_features.csv"
+  timestamp_col: "timestamp"
+  target_col: "target"
+  resample_freq: "1D"  # Resample hourly data to daily OHLCV
+
+features:
+  sma_windows: [5, 10, 20]
+  ema_windows: [5, 10, 20]
+  rsi_period: 14
+  rolling_vol_window: 10
+  momentum_period: 5
+  volume_change_period: 5
+
+training:
+  n_splits: 5                  # Walk-forward CV folds
+  test_size: 0.2               # Final holdout set fraction
+  min_train_size: 60           # Minimum days needed to train
+
+models:
+  logistic_regression:
+    C: 0.1
+    max_iter: 1000
+    class_weight: "balanced"
+    solver: "lbfgs"
+
+  random_forest:
+    n_estimators: 300
+    max_depth: 6
+    min_samples_leaf: 10
+    class_weight: "balanced"
+    n_jobs: -1
+
+  gradient_boosting:
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 4
+    subsample: 0.8
+    min_child_weight: 5
+
+evaluation:
+  threshold_range: [0.3, 0.7]
+  threshold_step: 0.01
+  optimize_metric: "f1"        # Options: f1, precision, recall, balanced
+
+artifacts:
+  model_dir: "src/models"
+  metrics_path: "logs/metrics.json"
+  plots_dir: "logs/plots"

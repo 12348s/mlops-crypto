@@ -1,0 +1,210 @@
+{
+  "feature_columns": [
+    "log_return",
+    "sma_5_ratio",
+    "sma_10_ratio",
+    "sma_20_ratio",
+    "ema_5_ratio",
+    "ema_10_ratio",
+    "ema_20_ratio",
+    "sma_5_20_cross",
+    "sma_10_20_cross",
+    "rolling_vol",
+    "rsi",
+    "momentum",
+    "volume_change",
+    "log_volume",
+    "price_range"
+  ],
+  "train_samples": 318,
+  "test_samples": 80,
+  "class_distribution": {
+    "train": {
+      "0": 162,
+      "1": 156
+    },
+    "test": {
+      "0": 42,
+      "1": 38
+    }
+  },
+  "models": {
+    "logistic_regression": {
+      "cv_metrics": {
+        "roc_auc": {
+          "mean": 0.49793513957307056,
+          "std": 0.06488722023033369
+        },
+        "f1": {
+          "mean": 0.3526070071249251,
+          "std": 0.10991818899432347
+        },
+        "precision": {
+          "mean": 0.44494047619047616,
+          "std": 0.09536589267864354
+        },
+        "recall": {
+          "mean": 0.3008333333333333,
+          "std": 0.12207408952490013
+        }
+      },
+      "model_path": "src/models/logistic_regression.pkl",
+      "test_metrics_default": {
+        "threshold": 0.5,
+        "roc_auc": 0.5607769423558898,
+        "f1": 0.5542168674698795,
+        "precision": 0.5111111111111111,
+        "recall": 0.6052631578947368,
+        "confusion_matrix": [
+          [
+            20,
+            22
+          ],
+          [
+            15,
+            23
+          ]
+        ],
+        "support_positive": 38,
+        "support_negative": 42
+      },
+      "test_metrics_tuned": {
+        "threshold": 0.4500000000000001,
+        "roc_auc": 0.5607769423558898,
+        "f1": 0.6732673267326733,
+        "precision": 0.5396825396825397,
+        "recall": 0.8947368421052632,
+        "confusion_matrix": [
+          [
+            13,
+            29
+          ],
+          [
+            4,
+            34
+          ]
+        ],
+        "support_positive": 38,
+        "support_negative": 42
+      }
+    },
+    "random_forest": {
+      "cv_metrics": {
+        "roc_auc": {
+          "mean": 0.5280638901328557,
+          "std": 0.07418476787530105
+        },
+        "f1": {
+          "mean": 0.46786435786435787,
+          "std": 0.07147503408178399
+        },
+        "precision": {
+          "mean": 0.4624857685009488,
+          "std": 0.03787949208608366
+        },
+        "recall": {
+          "mean": 0.4879166666666667,
+          "std": 0.12211887992171126
+        }
+      },
+      "model_path": "src/models/random_forest.pkl",
+      "test_metrics_default": {
+        "threshold": 0.5,
+        "roc_auc": 0.525062656641604,
+        "f1": 0.5,
+        "precision": 0.47619047619047616,
+        "recall": 0.5263157894736842,
+        "confusion_matrix": [
+          [
+            20,
+            22
+          ],
+          [
+            18,
+            20
+          ]
+        ],
+        "support_positive": 38,
+        "support_negative": 42
+      },
+      "test_metrics_tuned": {
+        "threshold": 0.4300000000000001,
+        "roc_auc": 0.525062656641604,
+        "f1": 0.6666666666666666,
+        "precision": 0.53125,
+        "recall": 0.8947368421052632,
+        "confusion_matrix": [
+          [
+            12,
+            30
+          ],
+          [
+            4,
+            34
+          ]
+        ],
+        "support_positive": 38,
+        "support_negative": 42
+      }
+    },
+    "gradient_boosting": {
+      "cv_metrics": {
+        "roc_auc": {
+          "mean": 0.5229030452306314,
+          "std": 0.08203210900154166
+        },
+        "f1": {
+          "mean": 0.46784836316185713,
+          "std": 0.06425776817003066
+        },
+        "precision": {
+          "mean": 0.4457799145299145,
+          "std": 0.008043921125200632
+        },
+        "recall": {
+          "mean": 0.5170833333333333,
+          "std": 0.1485222345868344
+        }
+      },
+      "model_path": "src/models/gradient_boosting.pkl",
+      "test_metrics_default": {
+        "threshold": 0.5,
+        "roc_auc": 0.5363408521303258,
+        "f1": 0.5066666666666667,
+        "precision": 0.5135135135135135,
+        "recall": 0.5,
+        "confusion_matrix": [
+          [
+            24,
+            18
+          ],
+          [
+            19,
+            19
+          ]
+        ],
+        "support_positive": 38,
+        "support_negative": 42
+      },
+      "test_metrics_tuned": {
+        "threshold": 0.38000000000000006,
+        "roc_auc": 0.5363408521303258,
+        "f1": 0.5977011494252874,
+        "precision": 0.5306122448979592,
+        "recall": 0.6842105263157895,
+        "confusion_matrix": [
+          [
+            19,
+            23
+          ],
+          [
+            12,
+            26
+          ]
+        ],
+        "support_positive": 38,
+        "support_negative": 42
+      }
+    }
+  }
+}
